@@ -160,6 +160,7 @@ Hydra is used to perform authorized password testing against the FTP service usi
 - "ftp://" : Specifies the FTP service.
 - "-t 4" : Uses four parallel tasks.
 - "-V" : Displays each login attempt.
+
 **Use:**
 
 - To test FTP login security.
