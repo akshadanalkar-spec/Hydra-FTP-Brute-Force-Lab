@@ -33,3 +33,55 @@
 | Target Service | FTP |
 | Network Environment | Isolated Virtual Lab |
 
+## 5.1 Target Network Information
+The Metasploitable 2 terminal output shows its network interface configuration. 
+The target address used in this lab is `192.168.91.129.`
+
+<img width="490" height="242" alt="1meta-ip" src="https://github.com/user-attachments/assets/45fa2088-05a2-499e-b903-ca03642b34dd" />
+
+**Command:**
+
+`ifconfig`
+
+**Use:**
+- To identify the IP address of the target machine.
+- To verify network configuration.
+- To establish communication between Kali Linux and Metasploitable 2.
+
+## 5.2 Kali Linux Lab Environment
+Kali Linux is used as the testing machine, while Metasploitable 2 runs as the intentionally vulnerable target in VMware Workstation.
+
+<img width="958" height="539" alt="2 kali " src="https://github.com/user-attachments/assets/99183c22-9b02-481d-9706-c98de1c775ff" />
+
+**Tools Used:**
+
+- Kali Linux
+- Hydra
+- Nmap
+- VMware Workstation
+
+**Use:**
+
+Kali Linux is used as the attacker machine to perform authorized security testing in the lab environment
+
+## 5.3 Hydra Tool Availability
+Hydra is a password-testing tool used to check login security by performing authorized login attempts against supported network services.
+
+<img width="860" height="215" alt="3" src="https://github.com/user-attachments/assets/67436a80-d3bd-42a7-9bd9-4fdbd5c3c623" />
+
+**Command:**
+
+`sudo apt update sudo apt install hydra -y`
+
+**Verification Command:**
+
+`hydra -h`
+
+Use:
+
+- To install THC Hydra in Kali Linux.
+- To verify successful installation.
+- To view available Hydra options.
+
+
+
