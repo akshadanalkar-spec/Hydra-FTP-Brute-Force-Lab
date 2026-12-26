@@ -190,4 +190,24 @@ After identifying valid login credentials during authorized testing, an FTP conn
 | FTP Port | 21/TCP |
 | FTP State | Open |
 | FTP Version | vsFTPd 2.3.4 |
-| Hydra Result | The supplied lab output reports one valid credential match; credential values are redacted. |
+| Hydra Result | The supplied lab output reports one valid credential match; credential values are redacted.|
+
+## 5.11. Security Recommendations
+
+- Use long, unique passwords and avoid commonly used or reused credentials.
+- Apply login rate limiting and monitor repeated authentication failures.
+- Prefer SFTP or correctly configured FTPS over unencrypted FTP.
+- Restrict service access to approved users and trusted systems.
+- Disable unnecessary services and keep server software updated.
+
+## Conclusion
+This practical introduced FTP authentication security assessment in a controlled virtual environment. Nmap helped identify the FTP service and its reported version, while the Hydra demonstration highlighted the risks associated with weak credentials. The exercise reinforced the importance of strong passwords, monitoring, access restrictions, and encrypted file-transfer protocols.
+
+## Ethical Usage Statement
+This report documents an educational exercise using Kali Linux and Metasploitable 2 in an isolated lab. Testing systems without explicit authorization is prohibited. Password values and login details have been redacted from the screenshots before public sharing.
+
+## AUTHOR
+
+Akshada Nalkar
+
+Cyber Security Enthusiast | Aspiring SOC Analyst
