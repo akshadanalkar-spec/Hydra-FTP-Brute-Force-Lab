@@ -98,11 +98,95 @@ The Nmap scan reports FTP on port 21/tcp and identifies vsFTPd 2.3.4. Other disc
 - To identify the FTP service.
 - To detect the service version running on the target machine.
 
-## 5.5 FTP Server Connection
-The FTP client reaches the target server and receives the greeting: 220 (vsFTPd 2.3.4).
+## 5.5 Password Dictionary File
+A password list is a text file containing multiple password entries used for authorized password security testing.
 
 <img width="836" height="191" alt="5 cat" src="https://github.com/user-attachments/assets/a5a72a37-433f-4b39-9736-d5b3975f7e40" />
 
+**Command:**
 
+`nano akshupass.txt`
 
+**Use:**
 
+- To create a custom password list.
+- To add password entries for lab testing.
+- To prepare a password dictionary for Hydra.
+
+## 5.6 Lab Files and Directory Listing
+After creating the password file, it is important to verify its contents before using it in the testing process.
+
+<img width="839" height="50" alt="6 ls" src="https://github.com/user-attachments/assets/97201c4b-bb37-4bb8-9c1c-02655218dba1" />
+
+**Command:**
+
+`cat akshupass.txt`
+
+**Use:**
+
+- To display the password list.
+- To verify the file contents.
+- To check the password list before testing.
+
+## 5.7 FTP Service Result
+FTP (File Transfer Protocol) is a network protocol used to transfer files between a client and a server.
+Port 21 is the standard control port used by FTP.
+
+<img width="859" height="362" alt="7 -sV -P" src="https://github.com/user-attachments/assets/b21db1b4-a599-46a1-aa4d-0015d96c47b4" />
+
+**Command:**
+
+`nmap -sV -p 21 <TARGET_IP>`
+
+**Use:**
+
+- To identify whether FTP service is running.
+- To check the FTP service version.
+- To confirm the target service before Hydra testing.
+
+## 5.8 Hydra Final Testing
+Hydra is used to perform authorized password testing against the FTP service using a username and a custom password list.
+
+<img width="859" height="130" alt="8 last scanning" src="https://github.com/user-attachments/assets/ab80ee22-bbfe-418a-828b-1512466351ce" />
+
+**Command:**
+
+`hydra -l -P akshupass.txt ftp://<TARGET_IP> -t 4 -V`
+
+**Command Explanation:**
+
+- "-l" : Specifies a single username.
+- "-P" : Specifies the password list file.
+- "ftp://" : Specifies the FTP service.
+- "-t 4" : Uses four parallel tasks.
+- "-V" : Displays each login attempt.
+**Use:**
+
+- To test FTP login security.
+- To identify weak passwords in the authorized lab.
+- To understand how brute-force attacks work.
+
+## 5.9 FTP Final Connection
+After identifying valid login credentials during authorized testing, an FTP connection can be established to verify the login.
+
+<img width="601" height="60" alt="9 ftp" src="https://github.com/user-attachments/assets/3d9662be-18bd-4e18-af0a-54233e32943d" />
+
+**Command:**
+
+`ftp <TARGET_IP>`
+
+**Use:**
+
+- To connect to the FTP server.
+- To verify the discovered credentials.
+- To understand FTP authentication.
+## 5.10 Practical Findings
+
+| Parameter | Observed Result |
+|---|---|
+| Target Host | 192.168.91.129 |
+| Host Status | Reachable during the scan |
+| FTP Port | 21/TCP |
+| FTP State | Open |
+| FTP Version | vsFTPd 2.3.4 |
+| Hydra Result | The supplied lab output reports one valid credential match; credential values are redacted. |
