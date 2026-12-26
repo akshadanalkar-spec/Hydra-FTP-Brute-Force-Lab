@@ -83,5 +83,26 @@ Use:
 - To verify successful installation.
 - To view available Hydra options.
 
+## 5.4 Nmap Service Detection
+The Nmap scan reports FTP on port 21/tcp and identifies vsFTPd 2.3.4. Other discovered services are also visible.
+
+<img width="850" height="289" alt="4 scan -sv " src="https://github.com/user-attachments/assets/28f29e46-d09f-4a78-b373-77c28d10dde7" />
+
+**Command:**
+
+`nmap -sV -p 21 <TARGET_IP>`
+
+**Use:**
+
+- To scan FTP port 21.
+- To identify the FTP service.
+- To detect the service version running on the target machine.
+
+## 5.5 FTP Server Connection
+The FTP client reaches the target server and receives the greeting: 220 (vsFTPd 2.3.4).
+
+<img width="836" height="191" alt="5 cat" src="https://github.com/user-attachments/assets/a5a72a37-433f-4b39-9736-d5b3975f7e40" />
+
+
 
 
